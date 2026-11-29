@@ -8,7 +8,7 @@ second version of [protectR](https://github.com/selimyaman/protectR), by
 
 [![Tests](https://github.com/selimyaman/protectbayes-python/actions/workflows/tests.yaml/badge.svg)](https://github.com/selimyaman/protectbayes-python/actions/workflows/tests.yaml)
 [Documentation](https://selimyaman.github.io/protectbayes-python/) ·
-[Mathematics](docs/mathematics.md) · [Validation](docs/validation.md)
+[Mathematics](https://selimyaman.github.io/protectbayes-python/docs/mathematics.html) · [Validation](https://selimyaman.github.io/protectbayes-python/docs/validation.html)
 
 ## Install
 
@@ -18,7 +18,7 @@ Until PyPI publication is confirmed, install from GitHub:
 python -m pip install "git+https://github.com/selimyaman/protectbayes-python.git"
 ```
 
-See [release status](docs/release-status.md) for verified distribution status.
+See [release status](https://selimyaman.github.io/protectbayes-python/docs/release-status.html) for verified distribution status.
 
 ## Fit and predict
 
@@ -108,4 +108,4 @@ label rather than independently verified runtime metadata. All three developers
 retain attribution; AI assistance is not authorship or independent peer review.
 
 Run `python -m pip install -e '.[dev]'`, `pytest`, `ruff check .`,
-`python -m build` and `twine check dist/*`. See [contributing](CONTRIBUTING.md).
+`python -m build` and `twine check dist/*`. See [contributing](https://selimyaman.github.io/protectbayes-python/CONTRIBUTING.html).
