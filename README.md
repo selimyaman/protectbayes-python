@@ -1,0 +1,111 @@
+# protectbayes for Python
+
+**Gaussian Bayesian partially protected Lasso and elastic net regression.**
+A Python implementation of the explicitly specified models in
+[protectBayes for R](https://github.com/selimyaman/protectBayes), by
+**Selim Yaman, Yasir Atalan and Jeff Gill**.
+
+[![Tests](https://github.com/selimyaman/protectbayes-python/actions/workflows/tests.yaml/badge.svg)](https://github.com/selimyaman/protectbayes-python/actions/workflows/tests.yaml)
+[Documentation](https://selimyaman.github.io/protectbayes-python/) ·
+[Mathematics](docs/mathematics.md) · [Validation](docs/validation.md) ·
+[Audit of the predecessor](docs/audit.md)
+
+## Install
+
+Until PyPI publication is confirmed, install from GitHub:
+
+```sh
+python -m pip install "git+https://github.com/selimyaman/protectbayes-python.git"
+```
+
+See [release status](docs/release-status.md) for verified distribution status.
+
+## Fit and predict
+
+```python
+import numpy as np
+from protectbayes import protect_lasso, protect_elastic_net
+
+rng = np.random.default_rng(41)
+X = rng.normal(size=(120, 3))
+y = 3 + 1.5 * X[:, 0] - 0.5 * X[:, 1] + rng.normal(size=120)
+names = ["theory", "exploratory", "noise"]
+
+bpl = protect_lasso(X[:90], y[:90], feature_names=names, protected=["theory"], seed=123)
+bpen = protect_elastic_net(
+    X[:90], y[:90], feature_names=names, protected=["theory"], lasso=1, ridge=0.5, seed=123
+)
+print(bpen.summary())
+print(bpen.diagnostics())
+print(bpen.predict(X[90:], interval="prediction"))
+print(np.mean((y[90:] - bpen.predict(X[90:])) ** 2))
+bpen.save("fit.npz")
+```
+
+Use `load_fit("fit.npz")` to restore the complete fit without pickle.
+`posterior_epred()` returns mean-response draws; `posterior_predict()` adds
+observation noise using each draw's sigma. `log_lik()` returns pointwise
+Gaussian log densities; `to_arviz()` exposes draws for further diagnostics.
+
+`beta` has axes **draw, chain, coefficient**; `sigma` has axes draw, chain.
+Coefficient names include the intercept when present. `coef_` contains
+posterior means on the original data scale. Predictions accept numeric matrices
+in training-column order, or numeric pandas DataFrames aligned by column name.
+Categorical columns must be explicitly encoded; the Python API does not yet
+provide R's formula/contrast interface. Save and reuse the training encoding.
+
+## Statistical contract
+
+* BPL uses residual-scaled normal/exponential mixtures. Protected coefficients
+  retain a fixed local shrinkage prior and are excluded from learning the
+  global Lasso penalty.
+* BPEN uses a fixed normal-Laplace prior for exploratory slopes and a weak
+  normal prior for protected slopes. `lasso` is an L1 **rate**, so larger means
+  stronger shrinkage. It equals the reciprocal of the paper's Appendix 2
+  Laplace scale. `ridge` is L2 precision.
+* BPEN `ridge=0` and `lasso=0` give its Lasso and ridge limits. Its Lasso limit
+  differs from the hierarchical residual-scaled BPL model.
+* Default `variance_prior=(2,1)` is inverse-gamma shape/scale with mean variance
+  1 in response units. Choose a scientifically suitable scale; it is not
+  universally weak.
+* Protection never guarantees statistical significance, causality, exact
+  sparsity or better prediction. Only Gaussian outcomes are implemented.
+
+`cv_protect()` tunes fixed BPEN penalties by held-out MSE with training-fold
+scaling. Pass group-aware `fold_id` for clustered data. Selected CV error is
+optimistic after tuning; use an untouched test set or nested CV. Missing
+values, unsupported types and unknown protection names error explicitly.
+
+## Reliability
+
+Exact Gibbs conditionals, Cholesky/auxiliary Gaussian draws, independent local
+NumPy generators, rank-normalized ArviZ diagnostics and safe NPZ persistence.
+See the mathematical derivation and executed validation rather than treating
+software output as proof of inferential validity. Check R-hat, bulk/tail ESS,
+MCSE, traces and prior sensitivity. R/Python equivalence is distributional,
+not identical random streams. Dense designs and stored posterior draws limit
+very large datasets. Empirical article datasets are not bundled or replicated.
+
+## Required scholarly citation
+
+Please cite the articles in work using these methods; cite both for BPL and BPEN:
+
+1. Yaman, S., Atalan, Y., & Gill, J. (2024). Bridging prediction and theory:
+   Introducing the Bayesian Partially-Protected Lasso. *Electoral Studies*,
+   87, 102730. [doi:10.1016/j.electstud.2023.102730](https://doi.org/10.1016/j.electstud.2023.102730).
+2. Atalan, Y., Yaman, S., & Gill, J. (2026). Bayesian partially-protected
+   regularization as a model selection tool. *Journal of Applied Statistics*,
+   53(7), 1316–1341. [doi:10.1080/02664763.2025.2559025](https://doi.org/10.1080/02664763.2025.2559025).
+
+Machine-readable citations are in `CITATION.cff` and `codemeta.json`.
+Scholarly citation is requested separately from the MIT software license.
+
+## Development and AI assistance
+
+This implementation was prepared with AI assistance in Codex. The maintainer
+requested the acknowledgement **“GPT-6.2 Astra, extra high”**, a maintainer-supplied
+label rather than independently verified runtime metadata. All three developers
+retain attribution; AI assistance is not authorship or independent peer review.
+
+Run `python -m pip install -e '.[dev]'`, `pytest`, `ruff check .`,
+`python -m build` and `twine check dist/*`. See [contributing](CONTRIBUTING.md).

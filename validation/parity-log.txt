@@ -1,0 +1,7 @@
+               z_mean      z_sd
+method                         
+elastic_net  1.624737  0.820860
+high_dim     1.609255  2.263898
+lasso        1.457870  0.985100
+ridge        1.838478  2.106395
+PASS: 34 parameter distributions across four scenarios, within 6 combined MCSE.

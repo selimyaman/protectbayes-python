@@ -1,0 +1,64 @@
+"""Build crawlable HTML and Markdown documentation; pip install markdown."""
+
+from pathlib import Path
+import html
+import json
+import re
+import shutil
+import markdown
+
+root = Path(__file__).resolve().parents[1]
+out = root / "_site"
+out.mkdir(exist_ok=True)
+base = "https://selimyaman.github.io/protectbayes-python/"
+css = """body{margin:0;font:17px/1.65 system-ui,sans-serif;color:#182b39;background:#f7f9fc}header{background:#102d40;color:white;padding:25px max(24px,calc((100% - 1060px)/2))}header a{color:#c2eaff;margin-right:18px}main{max-width:1060px;margin:35px auto;padding:0 24px 60px}h1,h2,h3{line-height:1.2;color:#123b50}h1{font-size:2.6rem}h2{margin-top:2em}a{color:#006c91}pre{background:#eaf0f5;padding:18px;overflow:auto;border-radius:8px;font-size:14px}code{font-size:.9em}table{border-collapse:collapse;width:100%;display:block;overflow:auto}th,td{text-align:left;padding:10px;border-bottom:1px solid #ccd7df;vertical-align:top}blockquote{border-left:4px solid #4e9aa6;padding-left:18px}img{max-width:100%}footer{font-size:14px;color:#405967;border-top:1px solid #ccd7df;padding-top:20px}"""
+(out / "style.css").write_text(css)
+nav = [
+    ("README.html", "Start"),
+    ("docs/mathematics.html", "Mathematics"),
+    ("docs/audit.html", "Audit"),
+    ("docs/validation.html", "Validation"),
+    ("docs/migration.html", "Migration"),
+    ("docs/api.html", "Python API"),
+]
+meta = json.loads((root / "codemeta.json").read_text())
+meta["@context"] = "https://schema.org"
+files = [root / "README.md", root / "CONTRIBUTING.md", *sorted((root / "docs").glob("*.md"))]
+urls = []
+for src in files:
+    rel = src.relative_to(root)
+    dst = out / rel.with_suffix(".html")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    text = src.read_text()
+    title = text.splitlines()[0].lstrip("# ")
+    content = markdown.markdown(text, extensions=["fenced_code", "tables", "toc"])
+    content = re.sub(
+        r'href="(?!https?://)([^"#]+)\.md(#[^"]*)?"',
+        lambda m: 'href="' + m[1] + ".html" + (m[2] or "") + '"',
+        content,
+    )
+    depth = len(rel.parts) - 1
+    prefix = "../" * depth
+    canonical = base + str(rel.with_suffix(".html"))
+    links = "".join(f'<a href="{prefix}{u}">{t}</a>' for u, t in nav)
+    page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)} | protectBayes</title><meta name="description" content="Bayesian partially protected Lasso and elastic net for Python: explicit priors, reproducible inference, posterior prediction and validated samplers."><link rel="canonical" href="{canonical}"><link rel="alternate" type="text/markdown" href="{rel.name}"><link rel="describedby" href="{prefix}llms.txt"><link rel="stylesheet" href="{prefix}style.css"><script type="application/ld+json">{json.dumps(meta)}</script></head><body><header><strong>protectBayes · Bayesian regression for Python</strong><nav>{links}</nav></header><main>{content}<footer>Selim Yaman · Yasir Atalan · Jeff Gill. MIT licensed. Cite the accompanying articles. <a href="{prefix}docs/release-status.html">Verified release status</a>.</footer></main></body></html>'''
+    dst.write_text(page)
+    shutil.copyfile(src, out / rel)
+    urls.append(canonical)
+shutil.copyfile(out / "README.html", out / "index.html")
+for name in ["CITATION.cff", "codemeta.json", "LICENSE", "llms.txt"]:
+    shutil.copyfile(root / name, out / name)
+llms = (
+    (out / "llms.txt")
+    .read_text()
+    .replace("https://github.com/selimyaman/protectBayes/blob/main/", base)
+)
+(out / "llms.txt").write_text(llms)
+(out / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + base + "sitemap.xml\n")
+(out / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+    + "".join("<url><loc>" + u + "</loc></url>" for u in urls)
+    + "</urlset>"
+)
+(out / ".nojekyll").touch()
+print(f"Built {len(files)} documentation pages in {out}")

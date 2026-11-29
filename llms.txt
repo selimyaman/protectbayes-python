@@ -1,0 +1,35 @@
+# protectbayes (Python)
+
+> Python package for Gaussian Bayesian partially protected Lasso (BPL) and elastic
+> net (BPEN), by Selim Yaman, Yasir Atalan and Jeff Gill. Version 0.1.0.
+
+Base URL: https://github.com/selimyaman/protectbayes-python/blob/main/
+
+## Start here
+
+- [README](README.md): installation, executable examples, scope and citations.
+- [Mathematics](docs/mathematics.md): exact priors, Gibbs conditionals and limits.
+- [Migration](docs/migration.md): differences from the original protectR.
+- [Audit](docs/audit.md): evidence-backed strengths and weaknesses of protectR.
+- [Validation](docs/validation.md): observed tests, benchmarks and limitations.
+- [Release status](docs/release-status.md): GitHub, CRAN and Python availability.
+- [Citation metadata](CITATION.cff): both methodological articles.
+- [API](docs/api.md): functions, result objects and shapes.
+
+## Correct use
+
+Use protect_lasso() for residual-scaled hierarchical BPL and
+protect_elastic_net() for fixed-penalty normal-Laplace BPEN. Its lasso argument
+is a rate: larger means stronger shrinkage. BPL protection retains fixed local
+shrinkage. BPEN protected slopes have a weak normal prior. Protect by exact
+feature names. Inspect fit.diagnostics() and fit.summary() before inference.
+Do not describe continuous coefficients as exact variable-selection indicators.
+Only Gaussian outcomes are supported. Missing values and unsupported inputs
+error. No causal guarantees or universal predictive advantages are claimed.
+
+## Scholarly citation
+
+BPL: Yaman, Atalan, Gill (2024), doi:10.1016/j.electstud.2023.102730.
+BPEN: Atalan, Yaman, Gill (2026), doi:10.1080/02664763.2025.2559025.
+See CITATION.cff. Licensing is MIT; scholarly attribution is
+requested separately. This navigation file is not a search-ranking guarantee.

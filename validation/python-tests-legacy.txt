@@ -1,0 +1,234 @@
+..................FF....FFF..                                            [100%]
+=================================== FAILURES ===================================
+____________________ test_arviz_diagnostics_preserve_names _____________________
+
+data = (array([[ 5.00246031e+00,  2.98745538e-01, -2.74137855e-01],
+       [ 3.21881632e+00, -4.54670785e-01, -9.91646555e-01...09338,  6.72040916,  5.70644914,  9.37213492,
+        9.12284358,  9.79813745, 13.28655282, 14.31440272,  7.28283064]))
+
+    def test_arviz_diagnostics_preserve_names(data):
+        x, y = data
+        f = protect_lasso(x, y, feature_names=["sigma", "b", "c"], draws=100, warmup=50, chains=2)
+>       d = f.diagnostics()
+            ^^^^^^^^^^^^^^^
+
+protectbayes-python/tests/test_core.py:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+protectbayes-python/src/protectbayes/core.py:290: in diagnostics
+    import arviz as az
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # pylint: disable=wildcard-import,invalid-name,wrong-import-position
+    """ArviZ is a library for exploratory analysis of Bayesian models."""
+    __version__ = "0.22.0"
+    
+    import logging
+    import os
+    
+>   from matplotlib.colors import LinearSegmentedColormap
+E   ModuleNotFoundError: No module named 'matplotlib'
+
+research/arviz-legacy/arviz/__init__.py:8: ModuleNotFoundError
+______________________ test_cv_held_out_scores_and_refit _______________________
+
+data = (array([[ 5.00246031e+00,  2.98745538e-01, -2.74137855e-01],
+       [ 3.21881632e+00, -4.54670785e-01, -9.91646555e-01...09338,  6.72040916,  5.70644914,  9.37213492,
+        9.12284358,  9.79813745, 13.28655282, 14.31440272,  7.28283064]))
+
+    def test_cv_held_out_scores_and_refit(data):
+        x, y = data
+        ids = np.arange(40) % 3 + 1
+        with pytest.warns(RuntimeWarning, match="weak diagnostics"):
+>           cv = cv_protect(x, y, grid=[(0.5, 1), (2, 1)], fold_id=ids, **QUICK)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+protectbayes-python/tests/test_core.py:148: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+protectbayes-python/src/protectbayes/cv.py:106: in cv_protect
+    dg = fit.diagnostics()
+         ^^^^^^^^^^^^^^^^^
+protectbayes-python/src/protectbayes/core.py:290: in diagnostics
+    import arviz as az
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # pylint: disable=wildcard-import,invalid-name,wrong-import-position
+    """ArviZ is a library for exploratory analysis of Bayesian models."""
+    __version__ = "0.22.0"
+    
+    import logging
+    import os
+    
+>   from matplotlib.colors import LinearSegmentedColormap
+E   ModuleNotFoundError: No module named 'matplotlib'
+
+research/arviz-legacy/arviz/__init__.py:8: ModuleNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+data = (array([[ 5.00246031e+00,  2.98745538e-01, -2.74137855e-01],
+       [ 3.21881632e+00, -4.54670785e-01, -9.91646555e-01...09338,  6.72040916,  5.70644914,  9.37213492,
+        9.12284358,  9.79813745, 13.28655282, 14.31440272,  7.28283064]))
+
+    def test_cv_held_out_scores_and_refit(data):
+        x, y = data
+        ids = np.arange(40) % 3 + 1
+>       with pytest.warns(RuntimeWarning, match="weak diagnostics"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT WARN. No warnings of type (<class 'RuntimeWarning'>,) were emitted.
+E        Emitted warnings: [].
+
+protectbayes-python/tests/test_core.py:147: Failed
+_____________ test_elastic_net_vs_independent_integration[1.2-0.7] _____________
+
+lasso = 1.2, ridge = 0.7
+
+    @pytest.mark.parametrize("lasso,ridge", [(1.2, 0.7), (0, 2), (1.2, 0)])
+    def test_elastic_net_vs_independent_integration(lasso, ridge):
+        x = np.array([-1, -0.5, 0.2, 0.7, 1.2, 1.8])
+        y = np.array([-0.3, -0.4, 0.7, 1, 0.8, 2.1])
+    
+        def target(z):
+            return np.exp(-lasso * abs(z) - ridge * z * z / 2) * (1 + np.sum((y - x * z) ** 2) / 2) ** (
+                -5
+            )
+    
+        norm = quad(target, -np.inf, np.inf, epsabs=1e-10)[0]
+        mean = quad(lambda z: z * target(z), -np.inf, np.inf, epsabs=1e-10)[0] / norm
+        second = quad(lambda z: z * z * target(z), -np.inf, np.inf, epsabs=1e-10)[0] / norm
+        f = protect_elastic_net(
+            x[:, None],
+            y,
+            intercept=False,
+            standardize=False,
+            lasso=lasso,
+            ridge=ridge,
+            draws=3000,
+            warmup=600,
+            chains=4,
+            seed=719,
+        )
+>       dg = f.diagnostics()
+             ^^^^^^^^^^^^^^^
+
+protectbayes-python/tests/test_mathematics.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+protectbayes-python/src/protectbayes/core.py:290: in diagnostics
+    import arviz as az
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # pylint: disable=wildcard-import,invalid-name,wrong-import-position
+    """ArviZ is a library for exploratory analysis of Bayesian models."""
+    __version__ = "0.22.0"
+    
+    import logging
+    import os
+    
+>   from matplotlib.colors import LinearSegmentedColormap
+E   ModuleNotFoundError: No module named 'matplotlib'
+
+research/arviz-legacy/arviz/__init__.py:8: ModuleNotFoundError
+_______________ test_elastic_net_vs_independent_integration[0-2] _______________
+
+lasso = 0, ridge = 2
+
+    @pytest.mark.parametrize("lasso,ridge", [(1.2, 0.7), (0, 2), (1.2, 0)])
+    def test_elastic_net_vs_independent_integration(lasso, ridge):
+        x = np.array([-1, -0.5, 0.2, 0.7, 1.2, 1.8])
+        y = np.array([-0.3, -0.4, 0.7, 1, 0.8, 2.1])
+    
+        def target(z):
+            return np.exp(-lasso * abs(z) - ridge * z * z / 2) * (1 + np.sum((y - x * z) ** 2) / 2) ** (
+                -5
+            )
+    
+        norm = quad(target, -np.inf, np.inf, epsabs=1e-10)[0]
+        mean = quad(lambda z: z * target(z), -np.inf, np.inf, epsabs=1e-10)[0] / norm
+        second = quad(lambda z: z * z * target(z), -np.inf, np.inf, epsabs=1e-10)[0] / norm
+        f = protect_elastic_net(
+            x[:, None],
+            y,
+            intercept=False,
+            standardize=False,
+            lasso=lasso,
+            ridge=ridge,
+            draws=3000,
+            warmup=600,
+            chains=4,
+            seed=719,
+        )
+>       dg = f.diagnostics()
+             ^^^^^^^^^^^^^^^
+
+protectbayes-python/tests/test_mathematics.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+protectbayes-python/src/protectbayes/core.py:290: in diagnostics
+    import arviz as az
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # pylint: disable=wildcard-import,invalid-name,wrong-import-position
+    """ArviZ is a library for exploratory analysis of Bayesian models."""
+    __version__ = "0.22.0"
+    
+    import logging
+    import os
+    
+>   from matplotlib.colors import LinearSegmentedColormap
+E   ModuleNotFoundError: No module named 'matplotlib'
+
+research/arviz-legacy/arviz/__init__.py:8: ModuleNotFoundError
+______________ test_elastic_net_vs_independent_integration[1.2-0] ______________
+
+lasso = 1.2, ridge = 0
+
+    @pytest.mark.parametrize("lasso,ridge", [(1.2, 0.7), (0, 2), (1.2, 0)])
+    def test_elastic_net_vs_independent_integration(lasso, ridge):
+        x = np.array([-1, -0.5, 0.2, 0.7, 1.2, 1.8])
+        y = np.array([-0.3, -0.4, 0.7, 1, 0.8, 2.1])
+    
+        def target(z):
+            return np.exp(-lasso * abs(z) - ridge * z * z / 2) * (1 + np.sum((y - x * z) ** 2) / 2) ** (
+                -5
+            )
+    
+        norm = quad(target, -np.inf, np.inf, epsabs=1e-10)[0]
+        mean = quad(lambda z: z * target(z), -np.inf, np.inf, epsabs=1e-10)[0] / norm
+        second = quad(lambda z: z * z * target(z), -np.inf, np.inf, epsabs=1e-10)[0] / norm
+        f = protect_elastic_net(
+            x[:, None],
+            y,
+            intercept=False,
+            standardize=False,
+            lasso=lasso,
+            ridge=ridge,
+            draws=3000,
+            warmup=600,
+            chains=4,
+            seed=719,
+        )
+>       dg = f.diagnostics()
+             ^^^^^^^^^^^^^^^
+
+protectbayes-python/tests/test_mathematics.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+protectbayes-python/src/protectbayes/core.py:290: in diagnostics
+    import arviz as az
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # pylint: disable=wildcard-import,invalid-name,wrong-import-position
+    """ArviZ is a library for exploratory analysis of Bayesian models."""
+    __version__ = "0.22.0"
+    
+    import logging
+    import os
+    
+>   from matplotlib.colors import LinearSegmentedColormap
+E   ModuleNotFoundError: No module named 'matplotlib'
+
+research/arviz-legacy/arviz/__init__.py:8: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED protectbayes-python/tests/test_core.py::test_arviz_diagnostics_preserve_names
+FAILED protectbayes-python/tests/test_core.py::test_cv_held_out_scores_and_refit
+FAILED protectbayes-python/tests/test_mathematics.py::test_elastic_net_vs_independent_integration[1.2-0.7]
+FAILED protectbayes-python/tests/test_mathematics.py::test_elastic_net_vs_independent_integration[0-2]
+FAILED protectbayes-python/tests/test_mathematics.py::test_elastic_net_vs_independent_integration[1.2-0]
+5 failed, 24 passed in 5.25s

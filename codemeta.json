@@ -1,0 +1,52 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "protectbayes",
+  "version": "0.1.0",
+  "description": "Gaussian Bayesian partially protected Lasso and elastic net regression with posterior prediction and diagnostics.",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/selimyaman/protectbayes-python",
+  "url": "https://selimyaman.github.io/protectbayes-python/",
+  "programmingLanguage": "Python",
+  "runtimePlatform": "Python >= 3.10",
+  "keywords": [
+    "Bayesian regression",
+    "partially protected lasso",
+    "elastic net",
+    "BPL",
+    "BPEN",
+    "MCMC",
+    "theory-driven regularization"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Selim",
+      "familyName": "Yaman",
+      "@id": "https://orcid.org/0000-0003-4723-5512"
+    },
+    {
+      "@type": "Person",
+      "givenName": "Yasir",
+      "familyName": "Atalan",
+      "@id": "https://orcid.org/0009-0003-9219-4833"
+    },
+    {
+      "@type": "Person",
+      "givenName": "Jeff",
+      "familyName": "Gill",
+      "@id": "https://orcid.org/0000-0002-8592-8996"
+    }
+  ],
+  "citation": [
+    "https://doi.org/10.1016/j.electstud.2023.102730",
+    "https://doi.org/10.1080/02664763.2025.2559025"
+  ],
+  "softwareRequirements": [
+    "Python >= 3.10",
+    "NumPy >= 1.24",
+    "SciPy >= 1.10",
+    "ArviZ >= 0.17",
+    "pandas >= 1.5"
+  ]
+}

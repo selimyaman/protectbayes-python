@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: Please cite both accompanying articles when using BPL and BPEN.
+type: software
+title: 'protectbayes: Bayesian Partially Protected Regression for Python'
+version: 0.1.0
+license: MIT
+repository-code: https://github.com/selimyaman/protectbayes-python
+url: https://selimyaman.github.io/protectbayes-python/
+authors: &id004
+- &id002
+  family-names: Yaman
+  given-names: Selim
+  orcid: https://orcid.org/0000-0003-4723-5512
+- &id001
+  family-names: Atalan
+  given-names: Yasir
+  orcid: https://orcid.org/0009-0003-9219-4833
+- &id003
+  family-names: Gill
+  given-names: Jeff
+  orcid: https://orcid.org/0000-0002-8592-8996
+preferred-citation:
+  type: article
+  title: Bayesian partially-protected regularization as a model selection tool
+  authors:
+  - *id001
+  - *id002
+  - *id003
+  journal: Journal of Applied Statistics
+  year: 2026
+  volume: 53
+  issue: 7
+  start: 1316
+  end: 1341
+  doi: 10.1080/02664763.2025.2559025
+references:
+- type: article
+  title: 'Bridging prediction and theory: Introducing the Bayesian Partially-Protected
+    Lasso'
+  authors: *id004
+  journal: Electoral Studies
+  year: 2024
+  volume: 87
+  start: 102730
+  doi: 10.1016/j.electstud.2023.102730
