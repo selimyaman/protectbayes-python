@@ -1,10 +1,11 @@
 """Build crawlable HTML and Markdown documentation; pip install markdown."""
 
-from pathlib import Path
 import html
 import json
 import re
 import shutil
+from pathlib import Path
+
 import markdown
 
 root = Path(__file__).resolve().parents[1]
@@ -51,7 +52,7 @@ for name in ["CITATION.cff", "codemeta.json", "LICENSE", "llms.txt"]:
 llms = (
     (out / "llms.txt")
     .read_text()
-    .replace("https://github.com/selimyaman/protectBayes/blob/main/", base)
+    .replace("https://github.com/selimyaman/protectbayes-python/blob/main/", base)
 )
 (out / "llms.txt").write_text(llms)
 (out / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + base + "sitemap.xml\n")

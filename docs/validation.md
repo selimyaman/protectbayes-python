@@ -4,8 +4,9 @@ Local validation uses Python 3.13.5. The current suite has 29 passing tests,
 including direct posterior integration, Gaussian conditional moments, the
 zero-coefficient local-variance limit, high-dimensional sampling, protection
 mapping, input errors, RNG isolation, prediction units, serialization,
-ArviZ diagnostics and cross-validation. Final environment and results will
-be recorded before the release is submitted.
+ArviZ diagnostics and cross-validation. The suite passes against ArviZ 1.3.0 and 0.22.0. Exact dependency versions
+are recorded in `validation/requirements-validation.txt`; both test logs are
+included. Wheel and source distributions pass `twine check`.
 
 Independent R/Python comparisons cover BPL, BPEN, ridge and p>n designs:
 34 parameter distributions, 4 chains, 4,000 retained draws and 1,000 warmup
