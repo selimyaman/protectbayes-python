@@ -17,7 +17,6 @@ css = """body{margin:0;font:17px/1.65 system-ui,sans-serif;color:#182b39;backgro
 nav = [
     ("README.html", "Start"),
     ("docs/mathematics.html", "Mathematics"),
-    ("docs/audit.html", "Audit"),
     ("docs/validation.html", "Validation"),
     ("docs/migration.html", "Migration"),
     ("docs/api.html", "Python API"),

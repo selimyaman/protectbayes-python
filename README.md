@@ -2,13 +2,13 @@
 
 **Gaussian Bayesian partially protected Lasso and elastic net regression.**
 A Python implementation of the explicitly specified models in
-[protectBayes for R](https://github.com/selimyaman/protectBayes), by
+[protectBayes for R](https://github.com/selimyaman/protectBayes), the improved
+second version of [protectR](https://github.com/selimyaman/protectR), by
 **Selim Yaman, Yasir Atalan and Jeff Gill**.
 
 [![Tests](https://github.com/selimyaman/protectbayes-python/actions/workflows/tests.yaml/badge.svg)](https://github.com/selimyaman/protectbayes-python/actions/workflows/tests.yaml)
 [Documentation](https://selimyaman.github.io/protectbayes-python/) ·
-[Mathematics](docs/mathematics.md) · [Validation](docs/validation.md) ·
-[Audit of the predecessor](docs/audit.md)
+[Mathematics](docs/mathematics.md) · [Validation](docs/validation.md)
 
 ## Install
 

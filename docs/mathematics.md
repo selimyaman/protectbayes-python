@@ -3,10 +3,10 @@
 This document describes the shared statistical specification and the R predecessor. Python uses the same targets, with a numeric matrix/DataFrame API; see [Python API](api.md) for its interface. Formula encoding is R-only.
 
 Version 0.1.0 supports **Gaussian continuous outcomes**. It implements two
-explicit prior models, not a silent blend of the articles' inconsistent
-notations. Bernoulli/logistic, count, survival, missing-data and survey-weighted
-likelihoods are not currently implemented. See the [audit](audit.md) for the
-paper-to-code reconciliation and [migration guide](migration.md).
+explicit prior models with the parameterizations derived below.
+Bernoulli/logistic, count, survival, missing-data and survey-weighted
+likelihoods are not currently implemented. See the [migration guide](migration.md)
+for the updated interface and prior choices.
 
 ## Data and intercept
 

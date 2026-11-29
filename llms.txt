@@ -10,7 +10,6 @@ Base URL: https://github.com/selimyaman/protectbayes-python/blob/main/
 - [README](README.md): installation, executable examples, scope and citations.
 - [Mathematics](docs/mathematics.md): exact priors, Gibbs conditionals and limits.
 - [Migration](docs/migration.md): differences from the original protectR.
-- [Audit](docs/audit.md): evidence-backed strengths and weaknesses of protectR.
 - [Validation](docs/validation.md): observed tests, benchmarks and limitations.
 - [Release status](docs/release-status.md): GitHub, CRAN and Python availability.
 - [Citation metadata](CITATION.cff): both methodological articles.

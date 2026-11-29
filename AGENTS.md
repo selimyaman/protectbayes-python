@@ -1,6 +1,7 @@
 # protectbayes Python development contract
 
-Read docs/mathematics.md and the upstream R audit. BPL and BPEN's Lasso limit
+Read docs/mathematics.md. Keep the private predecessor review out of published
+materials. BPL and BPEN's Lasso limit
 are distinct models. Protect by exact names, preserve RNG isolation and chain
 axes, and do not advertise unsupported likelihoods or exact variable selection.
 Use independent posterior/conditional-moment tests and cross-language moment
