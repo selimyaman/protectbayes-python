@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: Please cite both accompanying articles when using BPL and BPEN.
 type: software
 title: 'protectbayes: Bayesian Partially Protected Regression for Python'
-version: 0.1.0
+version: 0.1.0.dev2
 license: MIT
 repository-code: https://github.com/selimyaman/protectbayes-python
 url: https://selimyaman.github.io/protectbayes-python/

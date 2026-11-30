@@ -15,13 +15,21 @@ second version of [protectR](https://github.com/selimyaman/protectR), by
 
 ## Install
 
-Until PyPI publication is confirmed, install from GitHub:
+Python 3.10 or later.
 
 ```sh
-python -m pip install "git+https://github.com/selimyaman/protectbayes-python.git"
+python -m pip install "protectbayes==0.1.0.dev2"
 ```
 
-See [release status](https://selimyaman.github.io/protectbayes-python/docs/release-status.html) for verified distribution status.
+For the figures, install `protectbayes[plot]==0.1.0.dev2`. [PyPI releases](https://pypi.org/project/protectbayes/#history).
+
+## What changes when you protect party identification?
+
+In the 1996 American National Election Studies, respondents reported which candidate they expected to vote for. We fitted the same six-predictor model twice, giving party identification and ideology their own priors in the second fit. The party-identification slope moved from 1.02 to 1.05 log odds per scale point. Predictions for the 188 held-out respondents barely changed.
+
+![Posterior means and 95% intervals for party identification and ideology under the two priors](https://selimyaman.github.io/protectbayes-python/docs/figures/anes-vote.png)
+
+[Read the election example and run it in Python](https://selimyaman.github.io/protectbayes-python/docs/anes-vote.html) · [Give two predictors a separate prior](https://selimyaman.github.io/protectbayes-python/docs/protect-two-predictors.html) · [Predict counts with unequal exposure](https://selimyaman.github.io/protectbayes-python/docs/poisson-exposure.html)
 
 ## Fit and predict
 
@@ -81,11 +89,11 @@ using a zero-crossing interval as a variable-selection rule.
 `bpen.plot(type="prediction")` separates uncertainty in the mean from the
 variation expected in a new observation. Install the optional plotting
 dependency with
-`python -m pip install "protectbayes[plot] @ git+https://github.com/selimyaman/protectbayes-python.git"`.
+`python -m pip install "protectbayes[plot]==0.1.0.dev2"`.
 
-[![Posterior coefficient intervals from a simulated protected Lasso fit](docs/figures/coefficients.svg)](https://selimyaman.github.io/protectbayes-python/docs/visualizations.html#coefficients)
+[![Posterior coefficient intervals from a simulated protected Lasso fit](https://selimyaman.github.io/protectbayes-python/docs/figures/coefficients.svg)](https://selimyaman.github.io/protectbayes-python/docs/visualizations.html#coefficients)
 
-[![Predictive uncertainty from a simulated protected elastic net fit](docs/figures/prediction.svg)](https://selimyaman.github.io/protectbayes-python/docs/visualizations.html#prediction)
+[![Predictive uncertainty from a simulated protected elastic net fit](https://selimyaman.github.io/protectbayes-python/docs/figures/prediction.svg)](https://selimyaman.github.io/protectbayes-python/docs/visualizations.html#prediction)
 
 [See the visualization gallery](https://selimyaman.github.io/protectbayes-python/docs/visualizations.html)
 for examples, source code and convergence diagnostics. For a task-to-method

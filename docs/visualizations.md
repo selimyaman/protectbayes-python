@@ -11,7 +11,7 @@ use protected elastic net. They illustrate the API, not evidence that
 protection improves prediction. Install the optional plotting extra:
 
 ```sh
-python -m pip install "protectbayes[plot] @ git+https://github.com/selimyaman/protectbayes-python.git"
+python -m pip install "protectbayes[plot]==0.1.0.dev2"
 ```
 
 <div class="gallery-nav" aria-label="Figure sections">

@@ -7,7 +7,7 @@ and Atalan, Yaman & Gill (2026), doi:10.1080/02664763.2025.2559025.
 from .core import ProtectedFit, load_fit, protect_elastic_net, protect_lasso
 from .cv import CVResult, cv_protect
 
-__version__ = "0.1.0.dev1"
+__version__ = "0.1.0.dev2"
 __all__ = [
     "ProtectedFit",
     "CVResult",

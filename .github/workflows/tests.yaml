@@ -37,3 +37,14 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -e '.[dev]' 'arviz==0.22.0'
       - run: pytest
+  published-examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the latest published package (including development releases)
+        run: python -m pip install 'protectbayes>=0.1.0.dev1'
+      - run: python tools/check_guides.py python
+      - run: python examples/anes_vote.py

@@ -29,6 +29,7 @@ css += """
 (out / "style.css").write_text(css)
 nav = [
     ("README.html", "Start"),
+    ("docs/anes-vote.html", "Election example"),
     ("docs/mathematics.html", "Mathematics"),
     ("docs/validation.html", "Validation"),
     ("docs/visualizations.html", "Visualizations"),

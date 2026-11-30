@@ -5,9 +5,17 @@
 
 Base URL: https://github.com/selimyaman/protectbayes-python/blob/main/
 
+Install the Python documentation release with `python -m pip install protectbayes==0.1.0.dev2`.
+
+## Worked examples
+
+- [Give two predictors a separate prior](docs/protect-two-predictors.md)
+- [Predict counts with unequal exposures](docs/poisson-exposure.md)
+- [Compare priors on held-out ANES respondents](docs/anes-vote.md)
+
 ## Start here
 
-- [README](README.md): GitHub installation, runnable examples and citations.
+- [README](README.md): PyPI installation, runnable examples and citations.
 - [Python API](docs/api.md): signatures, input validation and output shapes.
 - [Visualizations](docs/visualizations.md): plots with example Python calls.
 - [Mathematics](docs/mathematics.md): model specification and sampler.
