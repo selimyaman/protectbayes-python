@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "protectbayes"
-version = "0.1.0"
-description = "Bayesian partially protected Lasso and elastic net regression with validated Gibbs sampling"
+version = "0.1.0.dev1"
+description = "Bayesian partially protected Lasso and elastic net regression for Gaussian, Bernoulli and Poisson outcomes"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
@@ -28,7 +28,8 @@ classifiers = [
 dependencies = ["numpy>=1.24", "scipy>=1.10", "arviz>=0.17", "pandas>=1.5"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.9", "build>=1", "twine>=6"]
+plot = ["matplotlib>=3.6"]
+dev = ["pytest>=8", "ruff>=0.9", "build>=1", "twine>=6", "matplotlib>=3.6"]
 
 [project.urls]
 Homepage = "https://github.com/selimyaman/protectbayes-python"

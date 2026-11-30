@@ -1,34 +1,54 @@
 # protectbayes (Python)
 
-> Python package for Gaussian Bayesian partially protected Lasso (BPL) and elastic
-> net (BPEN), by Selim Yaman, Yasir Atalan and Jeff Gill. Version 0.1.0.
+> Bayesian partially protected Lasso (BPL) and elastic net (BPEN), by
+> Selim Yaman, Yasir Atalan and Jeff Gill. Gaussian, Bernoulli and Poisson.
 
 Base URL: https://github.com/selimyaman/protectbayes-python/blob/main/
 
 ## Start here
 
-- [README](README.md): installation, executable examples, scope and citations.
-- [Mathematics](docs/mathematics.md): exact priors, Gibbs conditionals and limits.
-- [Migration](docs/migration.md): differences from the original protectR.
-- [Validation](docs/validation.md): observed tests, benchmarks and limitations.
-- [Release status](docs/release-status.md): GitHub, CRAN and Python availability.
+- [README](README.md): GitHub installation, runnable examples and citations.
+- [Python API](docs/api.md): signatures, input validation and output shapes.
+- [Visualizations](docs/visualizations.md): plots with example Python calls.
+- [Mathematics](docs/mathematics.md): model specification and sampler.
+- [Validation](docs/validation.md): executed checks and interpretation limits.
+- [Release status](docs/release-status.md): verified installation channels.
 - [Citation metadata](CITATION.cff): both methodological articles.
-- [API](docs/api.md): functions, result objects and shapes.
+- [R counterpart](https://selimyaman.github.io/protectBayes/): formula edition.
 
-## Correct use
+## Choose by task
 
-Use protect_lasso() for residual-scaled hierarchical BPL and
-protect_elastic_net() for fixed-penalty normal-Laplace BPEN. Its lasso argument
-is a rate: larger means stronger shrinkage. BPL protection retains fixed local
-shrinkage. BPEN protected slopes have a weak normal prior. Protect by exact
-feature names. Inspect fit.diagnostics() and fit.summary() before inference.
-Do not describe continuous coefficients as exact variable-selection indicators.
-Only Gaussian outcomes are supported. Missing values and unsupported inputs
-error. No causal guarantees or universal predictive advantages are claimed.
+- Fit hierarchical BPL: protect_lasso(x, y, protected=["theory"], seed=123).
+- Fit fixed-penalty BPEN: protect_elastic_net(x, y, lasso=1, ridge=0.5).
+  lasso is an L1 rate, not the article's Laplace scale.
+- Binary or count outcome: pass family="binomial" (numeric 0/1) or
+  family="poisson" (nonnegative integers). Default is Gaussian.
+- Known exposure for Poisson: pass offset=np.log(exposure) at fit time and
+  corresponding offsets when predicting on new rows.
+- Missing training rows: default raises; use missing="drop" only when
+  complete-case analysis is intended. Inspect fit.design["kept_rows"].
+- Choose penalties: cv_protect(x, y, fold_id=group_folds, ...). Use MSE
+  for Gaussian and negative log posterior predictive density for discrete fits.
+- Interpret fit: fit.summary() and fit.diagnostics(); do not treat continuous
+  posterior intervals as variable inclusion probabilities or causal evidence.
+- Predict: fit.posterior_epred() for conditional-mean draws;
+  fit.posterior_predict() for observation draws. Draw matrices are
+  (draws * chains, observations). fit.beta is (draw, chain, coefficient).
+- Plot: install the optional plotting extra, then fit.plot(type="intervals"),
+  type="prediction", type="trace", or type="diagnostics".
+- Save and restore: fit.save(path), then from protectbayes import load_fit.
+  NPZ includes retained training data. No pickle is required.
+
+## Inputs and constraints
+
+Predictors are numeric matrices or numeric DataFrames, not formulas. Use
+exact protected feature names and keep training column order for arrays;
+DataFrames align by name. Gaussian weights mean relative precision, and
+discrete weights mean positive integer frequencies. Neither is a survey
+weight. The result uses local RNG. No causal or predictive guarantee.
 
 ## Scholarly citation
 
 BPL: Yaman, Atalan, Gill (2024), doi:10.1016/j.electstud.2023.102730.
 BPEN: Atalan, Yaman, Gill (2026), doi:10.1080/02664763.2025.2559025.
-See CITATION.cff. Licensing is MIT; scholarly attribution is
-requested separately. This navigation file is not a search-ranking guarantee.
+See CITATION.cff. MIT license; scholarly attribution is requested separately.

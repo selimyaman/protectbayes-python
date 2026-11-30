@@ -1,6 +1,8 @@
 # Release status
 
-Verified on 30 November 2026, version 0.1.0.
+The table below records the **0.1.0 baseline** verified on November 30, 2026.
+The GitHub development branch includes newer models and documentation; it is not
+a PyPI release.
 
 | Channel | Status |
 |---|---|

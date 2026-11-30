@@ -9,3 +9,8 @@ Preserve all three developers, both article citations and MIT licensing. Never
 install dependencies during imports/tests, access the network at fit time, or
 change the caller's global RNG. Retain original-scale coefficients and training
 preprocessing. Report exact package versions and seeds with reproducible bugs.
+
+Build the documentation with `python -m pip install markdown==3.11.4`,
+Pandoc, and `python tools/build_docs.py`. This generates native MathML,
+so the published formulas do not need a browser-side script. Regenerate
+the gallery with `python tools/build_gallery.py` after installing `.[plot]`.
