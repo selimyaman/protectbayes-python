@@ -83,9 +83,9 @@ variation expected in a new observation. Install the optional plotting
 dependency with
 `python -m pip install "protectbayes[plot] @ git+https://github.com/selimyaman/protectbayes-python.git"`.
 
-[![Posterior coefficient intervals from a simulated elastic-net fit](docs/figures/coefficients.svg)](https://selimyaman.github.io/protectbayes-python/docs/visualizations.html#coefficients)
+[![Posterior coefficient intervals from a simulated protected Lasso fit](docs/figures/coefficients.svg)](https://selimyaman.github.io/protectbayes-python/docs/visualizations.html#coefficients)
 
-[![Predictive uncertainty from a simulated fit](docs/figures/prediction.svg)](https://selimyaman.github.io/protectbayes-python/docs/visualizations.html#prediction)
+[![Predictive uncertainty from a simulated protected elastic net fit](docs/figures/prediction.svg)](https://selimyaman.github.io/protectbayes-python/docs/visualizations.html#prediction)
 
 [See the visualization gallery](https://selimyaman.github.io/protectbayes-python/docs/visualizations.html)
 for examples, source code and convergence diagnostics. For a task-to-method

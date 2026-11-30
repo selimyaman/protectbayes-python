@@ -6,7 +6,9 @@
 </div>
 
 These figures are generated with <code>ProtectedFit.plot()</code> from simulated
-data. They illustrate the API, not empirical estimates or evidence that
+a single simulated nonlinear dose-response dataset. The coefficient and
+diagnostic displays use protected Lasso; the prediction and trace displays
+use protected elastic net. They illustrate the API, not evidence that
 protection improves prediction. Install the optional plotting extra:
 
 ```sh
@@ -40,7 +42,7 @@ fig.savefig("coefficients.svg", bbox_inches="tight")
 </figure>
 
 ```python
-fig = fit.plot(type="prediction", newdata=grid, index=grid[:, 0], level=0.9)
+fig = fit.plot(type="prediction", newdata=grid, index=grid["Dose"], level=0.9)
 ```
 
 ## Trace
@@ -51,7 +53,7 @@ fig = fit.plot(type="prediction", newdata=grid, index=grid[:, 0], level=0.9)
 </figure>
 
 ```python
-fig = fit.plot(type="trace", parameter=fit.coefficient_names[-1])
+fig = fit.plot(type="trace", parameter="Dose")
 ```
 
 ## Diagnostics
