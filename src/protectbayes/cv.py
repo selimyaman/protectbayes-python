@@ -7,8 +7,10 @@ from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
+from scipy.special import logsumexp
 
-from .core import ProtectedFit, _matrix, _scalar, protect_elastic_net
+from ._glm import validate_family
+from .core import ProtectedFit, _observations, _scalar, protect_elastic_net
 
 
 @dataclass
@@ -32,9 +34,17 @@ def cv_protect(
     fold_id=None,
     seed=123,
     feature_names=None,
+    family="gaussian",
+    offset=None,
+    weights=None,
+    missing="raise",
     **fit_kwargs,
 ):
-    """Choose fixed BPEN (lasso rate, ridge precision) pairs by held-out MSE.
+    """Choose fixed BPEN penalty pairs by MSE or negative log predictive density.
+
+    Scores use relative precision for Gaussian and frequencies for discrete
+    families. With missing='drop', omitted rows have NaN predictions and
+    never contribute to either training or validation scores.
 
     grid is an (n,2) numeric array or DataFrame with lasso/ridge columns.
     fold_id optionally contains consecutive labels 1..K, e.g. for grouped
@@ -43,14 +53,16 @@ def cv_protect(
     test set. No rolling time splits are implemented. fit_kwargs are passed to
     protect_elastic_net, excluding its data, seed, penalties and feature_names.
     """
-    X, frame_names = _matrix(x)
+    family = validate_family(family)
+    score_name = "mse" if family == "gaussian" else "neg_log_score"
+    X, y, off, weight, keep, frame_names = _observations(x, y, offset, weights, missing, family)
+    retained = int(keep.sum())
     names = feature_names if feature_names is not None else frame_names
     if feature_names is not None and frame_names is not None and list(feature_names) != frame_names:
         raise ValueError("feature_names must match DataFrame columns")
-    y = np.asarray(y)
     n = len(X)
-    if n < 6 or y.shape != (n,) or y.dtype.kind not in "iuf" or not np.isfinite(y).all():
-        raise ValueError("Need >=6 rows and one finite numeric response per row")
+    if retained < 6:
+        raise ValueError("Need at least six complete rows")
     if hasattr(grid, "columns"):
         if set(grid.columns) != {"lasso", "ridge"}:
             raise ValueError("grid needs lasso and ridge columns")
@@ -70,9 +82,10 @@ def cv_protect(
     rng = np.random.default_rng(int(seed) if seed is not None else None)
     if fold_id is None:
         _scalar(folds, "folds", lower=2, integer=True)
-        if folds > n:
-            raise ValueError("folds exceeds the number of rows")
-        ids = rng.permutation(np.arange(n) % int(folds) + 1)
+        if folds > retained:
+            raise ValueError("folds exceeds the number of complete rows")
+        ids = np.ones(n, dtype=int)
+        ids[keep] = rng.permutation(np.arange(retained) % int(folds) + 1)
     else:
         ids = np.asarray(fold_id)
         if ids.shape != (n,) or ids.dtype.kind not in "iuf" or not np.isfinite(ids).all():
@@ -83,18 +96,25 @@ def cv_protect(
         if not np.array_equal(np.unique(ids), np.arange(1, ids.max() + 1)):
             raise ValueError("fold_id must use consecutive integer labels starting at 1")
     K = ids.max()
-    if K < 2 or np.any(n - np.bincount(ids)[1:] < 3):
-        raise ValueError("Each training fold needs at least three rows")
-    preds = np.empty((n, len(grid)))
+    held_count = np.bincount(ids[keep], minlength=K + 1)[1:]
+    if K < 2 or np.any((retained - held_count < 3) | (held_count == 0)):
+        raise ValueError("Each fold needs three complete training rows and one held-out row")
+    preds = np.full((n, len(grid)), np.nan)
+    losses = np.full_like(preds, np.nan)
     fold_scores = []
     seeds = rng.integers(0, 2**31 - 1, size=len(grid) * K + 1)
     count = 0
     for g, (lasso, ridge) in enumerate(grid):
         for fold in range(1, K + 1):
-            held = ids == fold
+            held = (ids == fold) & keep
+            train = (ids != fold) & keep
+            held_offset = off[held] if offset is not None else None
             fit = protect_elastic_net(
-                X[~held],
-                y[~held],
+                X[train],
+                y[train],
+                family=family,
+                offset=off[train] if offset is not None else None,
+                weights=weight[train] if weights is not None else None,
                 feature_names=names,
                 lasso=lasso,
                 ridge=ridge,
@@ -102,16 +122,21 @@ def cv_protect(
                 **fit_kwargs,
             )
             count += 1
-            preds[held, g] = fit.predict(X[held])
+            preds[held, g] = fit.predict(X[held], offset=held_offset)
+            if family == "gaussian":
+                losses[held, g] = (y[held] - preds[held, g]) ** 2
+            else:
+                ll = fit.log_lik(X[held], y[held], offset=held_offset)
+                losses[held, g] = np.log(ll.shape[0]) - logsumexp(ll, axis=0)
             dg = fit.diagnostics()
             fold_scores.append(
                 dict(
                     candidate=g,
                     fold=fold,
                     n=int(held.sum()),
-                    mse=float(np.mean((y[held] - preds[held, g]) ** 2)),
                     max_rhat=float(dg.r_hat.max(skipna=False)),
                     min_ess_bulk=float(dg.ess_bulk.min(skipna=False)),
+                    **{score_name: float(np.average(losses[held, g], weights=weight[held]))},
                 )
             )
     fs = pd.DataFrame(fold_scores)
@@ -127,12 +152,18 @@ def cv_protect(
             stacklevel=2,
         )
     scores = pd.DataFrame(grid, columns=["lasso", "ridge"])
-    scores["mse"] = ((preds - y[:, None]) ** 2).mean(axis=0)
-    best = int(np.argmin(scores.mse))
+    scores[score_name] = np.average(losses[keep], axis=0, weights=weight[keep])
+    if not np.isfinite(scores[score_name]).any():
+        raise ValueError("No candidate had a finite cross-validation score")
+    best = int(np.argmin(scores[score_name]))
     fit = protect_elastic_net(
         X,
         y,
         feature_names=names,
+        family=family,
+        offset=off if offset is not None else None,
+        weights=weight if weights is not None else None,
+        missing=missing,
         lasso=grid[best, 0],
         ridge=grid[best, 1],
         seed=int(seeds[-1]),
