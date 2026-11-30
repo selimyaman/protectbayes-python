@@ -5,8 +5,7 @@
 <p>See what the model learned, what it predicts, and where the chains need a closer look.</p>
 </div>
 
-These figures are generated with <code>ProtectedFit.plot()</code> from simulated
-a single simulated nonlinear dose-response dataset. The coefficient and
+These figures are generated with <code>ProtectedFit.plot()</code> from a single simulated nonlinear dose-response dataset. The coefficient and
 diagnostic displays use protected Lasso; the prediction and trace displays
 use protected elastic net. They illustrate the API, not evidence that
 protection improves prediction. Install the optional plotting extra:
