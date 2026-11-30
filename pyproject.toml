@@ -28,6 +28,7 @@ classifiers = [
 dependencies = ["numpy>=1.24", "scipy>=1.10", "arviz>=0.17", "pandas>=1.5"]
 
 [project.optional-dependencies]
+plot = ["matplotlib>=3.6"]
 dev = ["pytest>=8", "ruff>=0.9", "build>=1", "twine>=6"]
 
 [project.urls]
