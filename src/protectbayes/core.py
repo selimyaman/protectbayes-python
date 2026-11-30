@@ -298,6 +298,39 @@ class ProtectedFit:
         """Posterior means in coefficient_names order, including any intercept."""
         return self.beta.mean(axis=(0, 1))
 
+    def plot(
+        self, type="intervals", *, newdata=None, index=None, observed=None,
+        terms=None, parameter=None, level=0.95, seed=123, offset=None, weights=None,
+        title=None, xlabel=None, ylabel=None, ax=None,
+    ):
+        """Return a Matplotlib Figure for a fitted model without displaying it.
+
+        `type` selects coefficient `"intervals"`, `"prediction"`, chain `"trace"`,
+        or `"diagnostics"`. Interval plots show posterior medians, a central 50%
+        interval and a central `level` interval. Intervals and diagnostics may
+        select exact coefficient names with `terms`; a trace selects one
+        `parameter` (coefficient or available sigma/lambda).
+
+        For prediction, `newdata`, `offset` and `weights` have the meaning of
+        `posterior_predict()`. `index` is a finite numeric horizontal coordinate
+        per prediction row, and `observed` optionally overlays matching observed
+        responses. Without an index, the horizontal axis is the row position.
+        The prediction plot distinguishes uncertainty in the expected response
+        from the spread of replicated observations.
+
+        Supply an existing Matplotlib `ax` to draw in a compound figure, or use
+        the returned figure's `savefig()` method to export it. Matplotlib loads
+        only when plotting; install `protectbayes[plot]` if needed.
+        """
+        from .plotting import plot_fit
+
+        return plot_fit(
+            self, type, newdata=newdata, index=index, observed=observed,
+            terms=terms, parameter=parameter, level=level, seed=seed,
+            offset=offset, weights=weights, title=title, xlabel=xlabel,
+            ylabel=ylabel, ax=ax,
+        )
+
     def _flat_beta(self):
         return self.beta.transpose(1, 0, 2).reshape(-1, self.beta.shape[2])
 
