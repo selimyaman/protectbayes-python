@@ -1,6 +1,7 @@
 # protectbayes for Python
 
-**Gaussian Bayesian partially protected Lasso and elastic net regression.**
+**Bayesian partially protected Lasso and elastic net regression.**
+Gaussian, Bernoulli-logistic and Poisson-log likelihoods.
 A Python implementation of the explicitly specified models in
 [protectBayes for R](https://github.com/selimyaman/protectBayes), the improved
 second version of [protectR](https://github.com/selimyaman/protectR), by
@@ -8,6 +9,7 @@ second version of [protectR](https://github.com/selimyaman/protectR), by
 
 [![Tests](https://github.com/selimyaman/protectbayes-python/actions/workflows/tests.yaml/badge.svg)](https://github.com/selimyaman/protectbayes-python/actions/workflows/tests.yaml)
 [Documentation](https://selimyaman.github.io/protectbayes-python/) ·
+[Visualizations](https://selimyaman.github.io/protectbayes-python/docs/visualizations.html) ·
 [Mathematics](https://selimyaman.github.io/protectbayes-python/docs/mathematics.html) · [Validation](https://selimyaman.github.io/protectbayes-python/docs/validation.html)
 
 ## Install
@@ -43,16 +45,35 @@ bpen.save("fit.npz")
 ```
 
 Use `load_fit("fit.npz")` to restore the complete fit without pickle.
-`posterior_epred()` returns mean-response draws; `posterior_predict()` adds
-observation noise using each draw's sigma. `log_lik()` returns pointwise
-Gaussian log densities; `to_arviz()` exposes draws for further diagnostics.
+`posterior_epred()` returns mean-response draws; `posterior_predict()` draws
+new observations from the fitted likelihood. `log_lik()` returns observation
+log likelihoods; `to_arviz()` exposes draws for further diagnostics.
 
-`beta` has axes **draw, chain, coefficient**; `sigma` has axes draw, chain.
+`beta` has axes **draw, chain, coefficient**; `sigma` has axes draw, chain
+for Gaussian fits and is absent for discrete likelihoods.
 Coefficient names include the intercept when present. `coef_` contains
 posterior means on the original data scale. Predictions accept numeric matrices
 in training-column order, or numeric pandas DataFrames aligned by column name.
 Categorical columns must be explicitly encoded; the Python API does not yet
 provide R's formula/contrast interface. Save and reuse the training encoding.
+
+## Visualizations
+
+`bpen.plot(type="intervals")` separates protected and exploratory terms without
+using a zero-crossing interval as a variable-selection rule.
+`bpen.plot(type="prediction")` separates uncertainty in the mean from the
+variation expected in a new observation. Install the optional plotting
+dependency with
+`python -m pip install "protectbayes[plot] @ git+https://github.com/selimyaman/protectbayes-python.git"`.
+
+[![Posterior coefficient intervals from a simulated elastic-net fit](docs/figures/coefficients.svg)](https://selimyaman.github.io/protectbayes-python/docs/visualizations.html#coefficients)
+
+[![Predictive uncertainty from a simulated fit](docs/figures/prediction.svg)](https://selimyaman.github.io/protectbayes-python/docs/visualizations.html#prediction)
+
+[See the visualization gallery](https://selimyaman.github.io/protectbayes-python/docs/visualizations.html)
+for examples, source code and convergence diagnostics. For a task-to-method
+quick reference, see the [agent guide](https://selimyaman.github.io/protectbayes-python/llms.txt)
+or its [GitHub mirror](https://github.com/selimyaman/protectbayes-python/blob/main/llms.txt).
 
 ## Statistical contract
 
@@ -69,12 +90,16 @@ provide R's formula/contrast interface. Save and reuse the training encoding.
   1 in response units. Choose a scientifically suitable scale; it is not
   universally weak.
 * Protection never guarantees statistical significance, causality, exact
-  sparsity or better prediction. Only Gaussian outcomes are implemented.
+  sparsity or better prediction.
+* Explicit offsets act on the linear predictor. Gaussian weights are relative
+  observation precision; discrete weights are positive integer frequencies,
+  not complex-survey weights. Missing training values are rejected unless
+  complete-case fitting is explicitly requested.
 
-`cv_protect()` tunes fixed BPEN penalties by held-out MSE with training-fold
-scaling. Pass group-aware `fold_id` for clustered data. Selected CV error is
-optimistic after tuning; use an untouched test set or nested CV. Missing
-values, unsupported types and unknown protection names error explicitly.
+`cv_protect()` tunes fixed BPEN penalties with training-fold scaling and held-out
+MSE for Gaussian forecasts or negative log posterior predictive density for
+discrete forecasts. Pass group-aware `fold_id` for clustered data. Selection
+scores are optimistic after tuning; use an untouched test set or nested CV.
 
 ## Reliability
 
@@ -84,7 +109,7 @@ See the mathematical derivation and executed validation rather than treating
 software output as proof of inferential validity. Check R-hat, bulk/tail ESS,
 MCSE, traces and prior sensitivity. R/Python equivalence is distributional,
 not identical random streams. Dense designs and stored posterior draws limit
-very large datasets. Empirical article datasets are not bundled or replicated.
+very large datasets.
 
 ## Required scholarly citation
 
@@ -103,8 +128,7 @@ Scholarly citation is requested separately from the MIT software license.
 ## Development and AI assistance
 
 This implementation was prepared with AI assistance in Codex. The maintainer
-requested the acknowledgement **“GPT-6.2 Astra, extra high”**, a maintainer-supplied
-label rather than independently verified runtime metadata. All three developers
+requested the acknowledgement **“GPT-6.2 Astra, extra high.”** All three developers
 retain attribution; AI assistance is not authorship or independent peer review.
 
 Run `python -m pip install -e '.[dev]'`, `pytest`, `ruff check .`,

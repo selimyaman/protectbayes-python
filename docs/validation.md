@@ -1,10 +1,10 @@
 # Validation
 
-Local validation uses Python 3.13.5. The current suite has 29 passing tests,
+The initial Gaussian implementation was validated on Python 3.13.5 with 29 passing tests,
 including direct posterior integration, Gaussian conditional moments, the
 zero-coefficient local-variance limit, high-dimensional sampling, protection
 mapping, input errors, RNG isolation, prediction units, serialization,
-ArviZ diagnostics and cross-validation. The suite passes against ArviZ 1.3.0 and 0.22.0. Exact dependency versions
+ArviZ diagnostics and cross-validation. That baseline suite passed against ArviZ 1.3.0 and 0.22.0. Exact dependency versions
 are recorded in `validation/requirements-validation.txt`; both test logs are
 included. Wheel and source distributions pass `twine check`.
 
@@ -21,5 +21,6 @@ study. See its [validation report](https://selimyaman.github.io/protectBayes/doc
 That study is R evidence; it is not represented as a separate Python calibration
 run. The two implementations are compared through independent random streams.
 
-Gaussian models only. No empirical article data are bundled or reproduced,
-and no universal predictive superiority or causal guarantee is claimed.
+These historical R/Python distribution checks apply only to the Gaussian
+implementation. They should not be read as numerical validation of a
+different likelihood, or as evidence of better prediction on arbitrary data.

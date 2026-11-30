@@ -26,19 +26,19 @@ must be protected explicitly by their term name. Inspect `fit$design$names`
 and `fit$design$protected` to audit the actual decision. Protecting a main
 effect does not automatically protect every interaction containing it.
 
-Categorical variables are encoded rather than silently discarded. Missing
-values error rather than silently dropping rows. Clean or impute data before
-fitting, within training splits, and account for imputation uncertainty in the
-analysis. New factor levels at prediction time error explicitly.
+Python accepts numeric arrays and numeric DataFrames, not formulas. Encode
+categorical variables before fitting and apply the same column schema to new
+data. Protection follows exact feature names. A Gaussian fit still uses
+inverse-gamma shape/scale for the residual variance. BPL uses fixed local
+shrinkage for protected slopes; BPEN's protected slopes instead have a proper
+normal prior. Setting BPEN `ridge=0` does not turn it into hierarchical BPL.
 
-The BPL default interprets protected Gamma(1,1) as a prior on local variance,
-which remains a fixed shrinkage prior. All-protected BPL is therefore not
-flat-prior linear regression. For the JAS weak-normal protected prior, use
-BPEN. Setting BPEN `ridge=0` produces its independent-scale Lasso limit, not
-hierarchical BPL. The `variance_prior` default is a proper inverse-gamma(2,1),
-not the old sampler's implicit improper prior. Set it deliberately in outcome
-units; inspect the mathematics and perform sensitivity analyses.
+Gaussian is the default. Binary and count outcomes opt into Bernoulli-logistic
+or Poisson-log, respectively. See [the Python API](api.md) for offsets,
+observation weights, and complete cases. For observations with missing values,
+review whether complete-case filtering is scientifically appropriate; model or
+impute the missingness separately when needed.
 
-The new interface supports Gaussian outcomes only. The later article discusses
-logistic models, but the original public code does not supply that implementation.
-Do not pass binary outcomes and interpret Gaussian fitted values as probabilities.
+For visualizations, use `fit.plot(type="intervals")` or
+`fit.plot(type="trace", parameter="x")`. Plotting is optional; see the
+[gallery](visualizations.md) for installation and examples.
