@@ -66,9 +66,9 @@ Read the mathematics before choosing prior scales.
 | `design`, `settings`, `chain_seeds`, `provenance` | Stored preprocessing and reproducibility metadata |
 | `summary(level=.95)` | Coefficient DataFrame with equal-tailed intervals and diagnostics |
 | `diagnostics()` | Rank-normalized R-hat, bulk/tail ESS, mean/SD MCSE |
-| `predict(newdata=None, interval=None, level=.95, seed=123, *, offset=None, weights=None)` | Mean vector, or [mean, lower, upper] matrix |
+| `predict(newdata=None, *, interval=None, level=.95, seed=123, offset=None, weights=None)` | Mean vector, or [mean, lower, upper] matrix |
 | `posterior_epred(newdata=None, *, offset=None)` | Conditional-mean draws, (draws*chains) by observations |
-| `posterior_predict(newdata=None, seed=123, *, offset=None, weights=None)` | Replicated observations, same shape |
+| `posterior_predict(newdata=None, *, seed=123, offset=None, weights=None)` | Replicated observations, same shape |
 | `log_lik(newdata=None, y=None, *, offset=None, weights=None)` | Pointwise log likelihood, same shape |
 | `to_arviz()` | ArviZ DataTree for 1.x; InferenceData for 0.x |
 | `plot(type="intervals", ...)` | Matplotlib Figure; see the [gallery](visualizations.md) and install the optional `plot` extra |
@@ -91,12 +91,13 @@ rules.
 
 ```python
 cv_protect(x, y, *, grid=((.5,0), (1,0), (1,1)), folds=5,
-           fold_id=None, seed=123, feature_names=None, **fit_kwargs)
+           fold_id=None, seed=123, feature_names=None, family="gaussian",
+           offset=None, weights=None, missing="raise", **fit_kwargs)
 ```
 
 Grid rows are (L1 rate, L2 precision), or a DataFrame with `lasso` and `ridge`
-columns. `fit_kwargs` forwards protection, sampling, priors, `family`, and
-optional `offset`, `weights`, or `missing`. For discrete outcomes, CV uses
+columns. `fit_kwargs` forwards protection, sampling, and prior settings;
+`family`, `offset`, `weights`, and `missing` are explicit CV arguments. For discrete outcomes, CV uses
 negative log posterior predictive density (`neg_log_score`); for Gaussian
 it uses `mse`. In drop mode the prediction vector keeps input order and
 contains NaN at omitted positions.
