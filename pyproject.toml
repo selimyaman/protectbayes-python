@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "protectbayes"
-version = "0.1.0"
-description = "Bayesian partially protected Lasso and elastic net regression with validated Gibbs sampling"
+version = "0.1.0.dev1"
+description = "Bayesian partially protected Lasso and elastic net regression for Gaussian, Bernoulli and Poisson outcomes"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
