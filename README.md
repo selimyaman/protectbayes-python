@@ -13,6 +13,8 @@ second version of [protectR](https://github.com/selimyaman/protectR), by
 [Visualizations](https://selimyaman.github.io/protectbayes-python/docs/visualizations.html) ·
 [Mathematics](https://selimyaman.github.io/protectbayes-python/docs/mathematics.html) · [Validation](https://selimyaman.github.io/protectbayes-python/docs/validation.html)
 
+[Field notes: seven real-data tutorials in R and Python](https://selimyaman.github.io/protectbayes-python/docs/field-notes.html)
+
 ## Install
 
 Python 3.10 or later.

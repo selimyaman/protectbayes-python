@@ -29,6 +29,7 @@ css += """
 (out / "style.css").write_text(css)
 nav = [
     ("./", "Start"),
+    ("docs/field-notes.html", "Field notes"),
     ("docs/anes-vote.html", "Election example"),
     ("docs/mathematics.html", "Mathematics"),
     ("docs/validation.html", "Validation"),
@@ -75,7 +76,11 @@ for src in files:
         if is_home else f"{title} | protectBayes for Python"
     )
     links = "".join(f'<a href="{prefix}{u}">{t}</a>' for u, t in nav)
-    page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(page_title)}</title><meta name="description" content="Bayesian partially protected Lasso and elastic net for Python: explicit priors, reproducible inference, posterior prediction and validated samplers."><link rel="canonical" href="{canonical}"><link rel="alternate" type="text/markdown" href="{rel.name}"><link rel="describedby" href="{prefix}llms.txt"><link rel="stylesheet" href="{prefix}style.css"><script type="application/ld+json">{json.dumps(meta)}</script></head><body><header><strong>protectBayes · Bayesian regression for Python</strong><nav>{links}</nav></header><main>{content}<footer>Selim Yaman · Yasir Atalan · Jeff Gill. MIT licensed. Cite the accompanying articles. <a href="{prefix}docs/release-status.html">Verified release status</a>.</footer></main></body></html>'''
+    description = "Bayesian partially protected Lasso and elastic net for Python: explicit priors, reproducible inference, posterior prediction and validated samplers."
+    if rel.name.startswith("field-"):
+        first_paragraph = text.split("\n\n", 2)[1].replace("\n", " ")
+        description = first_paragraph.split(". ", 1)[0].rstrip(".") + "."
+    page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(page_title)}</title><meta name="description" content="{html.escape(description, quote=True)}"><link rel="canonical" href="{canonical}"><link rel="alternate" type="text/markdown" href="{rel.name}"><link rel="describedby" href="{prefix}llms.txt"><link rel="stylesheet" href="{prefix}style.css"><script type="application/ld+json">{json.dumps(meta)}</script></head><body><header><strong>protectBayes · Bayesian regression for Python</strong><nav>{links}</nav></header><main>{content}<footer>Selim Yaman · Yasir Atalan · Jeff Gill. MIT licensed. Cite the accompanying articles. <a href="{prefix}docs/release-status.html">Verified release status</a>.</footer></main></body></html>'''
     dst.write_text(page)
     shutil.copyfile(src, out / rel)
     urls.append(canonical)

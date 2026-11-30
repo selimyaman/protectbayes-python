@@ -8,3 +8,4 @@ dist/
 build/
 _site/
 .DS_Store
+/fieldnotes-output/
