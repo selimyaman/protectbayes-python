@@ -48,8 +48,9 @@ Generator/SeedSequence controls chains without changing global RNG state.
 Predictor scaling uses training sample standard deviations, and centering
 occurs only when an intercept is fitted (weighted means for Gaussian precision
 weights). Priors apply on that scale. Coefficients use original predictor units
-on the link scale. Predictions are on the response scale. `variance_prior` is inverse-gamma
-shape/scale; `lambda_prior` is Gamma shape/rate on the global squared BPL rate.
+on the link scale. Predictions are on the response scale. `variance_prior`
+is inverse-gamma shape/scale; `lambda_prior` is Gamma shape/rate on the global
+squared BPL rate.
 Read the mathematics before choosing prior scales.
 
 ## Fitted result
@@ -77,13 +78,14 @@ Flattened posterior matrices list one chain's draws before the next chain.
 `predict` accepts interval='credible' for mean uncertainty or 'prediction' for
 observation uncertainty. New numeric arrays must keep training column order;
 DataFrames are matched by names. Responses are never needed for prediction.
-No newdata uses the retained complete training design. New predictors must be
+Omitting `newdata` uses the retained complete training design. New predictors must be
 complete; if training used explicit offsets, supply the corresponding offsets for
 new data. New Gaussian prediction precision defaults to one. Discrete predictive
 draws describe one response per row even when frequencies were used for fitting;
 frequency-weighted `log_lik()` values describe grouped likelihoods, not individual
-LOO contributions. Stored arrays are mutable: editing them changes summaries. Saved files contain training data and should be handled
-according to your data-governance rules.
+LOO contributions. Stored arrays are mutable: editing them changes summaries.
+Saved files contain training data; handle them according to your data-governance
+rules.
 
 ## Cross-validation
 

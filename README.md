@@ -1,7 +1,8 @@
 # protectbayes for Python
 
 **Bayesian partially protected Lasso and elastic net regression.**
-Gaussian, Bernoulli-logistic and Poisson-log likelihoods.
+Supports Gaussian, Bernoulli-logistic and Poisson-log likelihoods.
+
 A Python implementation of the explicitly specified models in
 [protectBayes for R](https://github.com/selimyaman/protectBayes), the improved
 second version of [protectR](https://github.com/selimyaman/protectR), by
@@ -44,6 +45,22 @@ print(np.mean((y[90:] - bpen.predict(X[90:])) ** 2))
 bpen.save("fit.npz")
 ```
 
+For counts where each row has a known amount of exposure:
+
+```python
+exposure = rng.uniform(0.5, 3, size=len(X))
+events = rng.poisson(exposure * np.exp(0.2 + 0.4 * X[:, 0]))
+poisson_fit = protect_lasso(
+    X[:90], events[:90], family="poisson",
+    feature_names=names, protected=["theory"], offset=np.log(exposure[:90]),
+)
+expected_counts = poisson_fit.predict(X[90:], offset=np.log(exposure[90:]))
+```
+
+Use `family="binomial"` for numeric 0/1 outcomes, and `missing="drop"`
+only to opt into complete-case fitting. The [API guide](https://selimyaman.github.io/protectbayes-python/docs/api.html)
+documents weights, missing rows, and prediction shapes.
+
 Use `load_fit("fit.npz")` to restore the complete fit without pickle.
 `posterior_epred()` returns mean-response draws; `posterior_predict()` draws
 new observations from the fitted likelihood. `log_lik()` returns observation
@@ -52,7 +69,7 @@ log likelihoods; `to_arviz()` exposes draws for further diagnostics.
 `beta` has axes **draw, chain, coefficient**; `sigma` has axes draw, chain
 for Gaussian fits and is absent for discrete likelihoods.
 Coefficient names include the intercept when present. `coef_` contains
-posterior means on the original data scale. Predictions accept numeric matrices
+posterior means in the original predictor units on the link scale. Predictions accept numeric matrices
 in training-column order, or numeric pandas DataFrames aligned by column name.
 Categorical columns must be explicitly encoded; the Python API does not yet
 provide R's formula/contrast interface. Save and reuse the training encoding.
@@ -77,7 +94,7 @@ or its [GitHub mirror](https://github.com/selimyaman/protectbayes-python/blob/ma
 
 ## Statistical contract
 
-* BPL uses residual-scaled normal/exponential mixtures. Protected coefficients
+* Gaussian BPL uses residual-scaled normal/exponential mixtures; discrete BPL uses the corresponding link-scale priors. Protected coefficients
   retain a fixed local shrinkage prior and are excluded from learning the
   global Lasso penalty.
 * BPEN uses a fixed normal-Laplace prior for exploratory slopes and a weak
@@ -103,8 +120,10 @@ scores are optimistic after tuning; use an untouched test set or nested CV.
 
 ## Reliability
 
-Exact Gibbs conditionals, Cholesky/auxiliary Gaussian draws, independent local
-NumPy generators, rank-normalized ArviZ diagnostics and safe NPZ persistence.
+Gaussian Gibbs conditionals use Cholesky or auxiliary draws. Discrete
+likelihoods use coordinate-wise slice sampling and conditional Gibbs updates.
+Both use independent NumPy generators, rank-normalized ArviZ diagnostics and
+safe NPZ persistence.
 See the mathematical derivation and executed validation rather than treating
 software output as proof of inferential validity. Check R-hat, bulk/tail ESS,
 MCSE, traces and prior sensitivity. R/Python equivalence is distributional,
