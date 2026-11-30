@@ -4,6 +4,7 @@ import html
 import json
 import re
 import shutil
+import subprocess
 from pathlib import Path
 
 import markdown
@@ -12,7 +13,7 @@ root = Path(__file__).resolve().parents[1]
 out = root / "_site"
 out.mkdir(exist_ok=True)
 base = "https://selimyaman.github.io/protectbayes-python/"
-css = """body{margin:0;font:17px/1.65 system-ui,sans-serif;color:#182b39;background:#f7f9fc}header{background:#102d40;color:white;padding:25px max(24px,calc((100% - 1060px)/2))}header a{color:#c2eaff;margin-right:18px}main{max-width:1060px;margin:35px auto;padding:0 24px 60px}h1,h2,h3{line-height:1.2;color:#123b50}h1{font-size:2.6rem}h2{margin-top:2em}a{color:#006c91}pre{background:#eaf0f5;padding:18px;overflow:auto;border-radius:8px;font-size:14px}code{font-size:.9em}table{border-collapse:collapse;width:100%;display:block;overflow:auto}th,td{text-align:left;padding:10px;border-bottom:1px solid #ccd7df;vertical-align:top}blockquote{border-left:4px solid #4e9aa6;padding-left:18px}img{max-width:100%}footer{font-size:14px;color:#405967;border-top:1px solid #ccd7df;padding-top:20px}"""
+css = """body{margin:0;font:17px/1.65 system-ui,sans-serif;color:#182b39;background:#f7f9fc}header{background:#102d40;color:white;padding:25px max(24px,calc((100% - 1060px)/2))}header a{color:#c2eaff;margin-right:18px}main{max-width:1060px;margin:35px auto;padding:0 24px 60px}h1,h2,h3{line-height:1.2;color:#123b50}h1{font-size:2.6rem}h2{margin-top:2em}a{color:#006c91}pre{background:#eaf0f5;padding:18px;overflow:auto;border-radius:8px;font-size:14px}code{font-size:.9em}table{border-collapse:collapse;width:100%;display:block;overflow:auto}th,td{text-align:left;padding:10px;border-bottom:1px solid #ccd7df;vertical-align:top}math{font-size:1.03em}.math-display{overflow-x:auto;padding:0.7rem 0.35rem;margin:1.15rem 0 1.4rem;background:#eef4f8;border-radius:8px}.math-display>math{width:max-content;min-width:100%}blockquote{border-left:4px solid #4e9aa6;padding-left:18px}img{max-width:100%}footer{font-size:14px;color:#405967;border-top:1px solid #ccd7df;padding-top:20px}"""
 (out / "style.css").write_text(css)
 nav = [
     ("README.html", "Start"),
@@ -31,7 +32,21 @@ for src in files:
     dst.parent.mkdir(parents=True, exist_ok=True)
     text = src.read_text()
     title = text.splitlines()[0].lstrip("# ")
-    content = markdown.markdown(text, extensions=["fenced_code", "tables", "toc"])
+    if rel.as_posix() == "docs/mathematics.md":
+        rendered = subprocess.run(
+            ["pandoc", "--from=markdown+tex_math_dollars", "--to=html5", "--mathml",
+             "--fail-if-warnings"],
+            input=text, text=True, capture_output=True, check=True,
+        ).stdout
+        expected = len(re.findall(r"^\$\$$", text, re.M)) // 2
+        content, wrapped = re.subn(
+            r'<p>\s*(<math display="block"[^>]*>.*?</math>)\s*</p>',
+            r'<div class="math-display">\1</div>', rendered, flags=re.S,
+        )
+        if not expected or wrapped != expected or '<math display="inline"' not in content:
+            raise SystemExit("Mathematics HTML is missing rendered equations")
+    else:
+        content = markdown.markdown(text, extensions=["fenced_code", "tables", "toc"])
     content = re.sub(
         r'href="(?!https?://)([^"#]+)\.md(#[^"]*)?"',
         lambda m: 'href="' + m[1] + ".html" + (m[2] or "") + '"',
