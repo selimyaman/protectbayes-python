@@ -61,12 +61,14 @@ def _intervals(ax, fit, chosen, level, title, xlabel, ylabel):
     names = fit.coefficient_names
     beta = fit.beta[:, :, chosen].reshape(-1, len(chosen))
     tail = (1 - level) / 2
+    inner = 0.5 if level > 0.5 else level / 2
+    inner_tail = (1 - inner) / 2
     lo, center_lo, mid, center_hi, hi = np.quantile(
-        beta, [tail, 0.25, 0.5, 0.75, 1 - tail], axis=0
+        beta, [tail, inner_tail, 0.5, 1 - inner_tail, 1 - tail], axis=0
     )
     n = len(chosen)
     _style(ax, title or "Coefficient posteriors",
-           f"Posterior median  /  central 50%  /  central {level:.0%} interval")
+           f"Posterior median  /  central {inner:.0%}  /  central {level:.0%} interval")
     _striped(ax, n)
     ax.grid(axis="x", color=_GRID, linewidth=0.8)
     ax.axvline(0, color="#899cad", linestyle=(0, (3, 4)), linewidth=1.1, zorder=1)

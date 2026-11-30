@@ -307,7 +307,8 @@ class ProtectedFit:
 
         `type` selects coefficient `"intervals"`, `"prediction"`, chain `"trace"`,
         or `"diagnostics"`. Interval plots show posterior medians, a central 50%
-        interval and a central `level` interval. Intervals and diagnostics may
+        interval (or half the requested level if at most 50%) and a central
+        `level` interval. Intervals and diagnostics may
         select exact coefficient names with `terms`; a trace selects one
         `parameter` (coefficient or available sigma/lambda).
 
