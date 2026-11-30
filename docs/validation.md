@@ -24,3 +24,19 @@ run. The two implementations are compared through independent random streams.
 These historical R/Python distribution checks apply only to the Gaussian
 implementation. They should not be read as numerical validation of a
 different likelihood, or as evidence of better prediction on arbitrary data.
+
+## Weighted and discrete development checks
+
+The development version checks complete-case alignment, Gaussian whitening,
+offsets and observation weights, discrete scoring and old NPZ reads. Three
+independent numerical integrals check protected Bernoulli Lasso, Poisson
+elastic net and the learned Poisson Lasso rate.
+
+The extended parity fixtures compare Gaussian Lasso with precision weights,
+Bernoulli elastic net with frequency weights, and Poisson Lasso with frequency
+weights. Each uses nonzero offsets and omits two incomplete rows. At four
+chains of 3,500 retained draws each, the largest discrepancies across
+12 parameter distributions were 1.94 combined MCSE for means and 2.10
+for standard deviations, both below the six-MCSE diagnostic threshold.
+The table and scripts are in the [validation directory](https://github.com/selimyaman/protectbayes-python/tree/main/validation).
+The comparison checks these fixtures, not calibration on arbitrary data.
