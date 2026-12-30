@@ -5,7 +5,7 @@
 
 Base URL: https://github.com/selimyaman/protectbayes-python/blob/main/
 
-Install the Python documentation release with `python -m pip install protectbayes==0.1.0.dev2`.
+Install the Python package with `python -m pip install protectbayes==0.2.0`.
 
 ## Worked examples
 

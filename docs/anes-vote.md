@@ -42,7 +42,7 @@ The repository includes the data and script. From a terminal:
 ```sh
 git clone https://github.com/selimyaman/protectbayes-python.git
 cd protectbayes-python
-python -m pip install "protectbayes==0.1.0.dev2"
+python -m pip install "protectbayes==0.2.0"
 python examples/anes_vote.py
 ```
 

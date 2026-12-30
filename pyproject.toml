@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "protectbayes"
-version = "0.1.0.dev2"
+version = "0.2.0"
 description = "Bayesian partially protected Lasso and elastic net regression for Gaussian, Bernoulli and Poisson outcomes"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -18,7 +18,7 @@ authors = [
 maintainers = [{name = "Selim Yaman", email = "selimyaman26@gmail.com"}]
 keywords = ["Bayesian", "lasso", "elastic net", "BPL", "BPEN", "MCMC", "protected regularization"]
 classifiers = [
-  "Development Status :: 3 - Alpha",
+  "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Science/Research",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",

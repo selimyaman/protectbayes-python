@@ -20,10 +20,10 @@ second version of [protectR](https://github.com/selimyaman/protectR), by
 Python 3.10 or later.
 
 ```sh
-python -m pip install "protectbayes==0.1.0.dev2"
+python -m pip install "protectbayes==0.2.0"
 ```
 
-For the figures, install `protectbayes[plot]==0.1.0.dev2`. [PyPI releases](https://pypi.org/project/protectbayes/#history).
+For the figures, install `protectbayes[plot]==0.2.0`. [PyPI releases](https://pypi.org/project/protectbayes/#history).
 
 ## What changes when you protect party identification?
 
@@ -91,7 +91,7 @@ using a zero-crossing interval as a variable-selection rule.
 `bpen.plot(type="prediction")` separates uncertainty in the mean from the
 variation expected in a new observation. Install the optional plotting
 dependency with
-`python -m pip install "protectbayes[plot]==0.1.0.dev2"`.
+`python -m pip install "protectbayes[plot]==0.2.0"`.
 
 [![Posterior coefficient intervals from a simulated protected Lasso fit](https://selimyaman.github.io/protectbayes-python/docs/figures/coefficients.svg)](https://selimyaman.github.io/protectbayes-python/docs/visualizations.html#coefficients)
 

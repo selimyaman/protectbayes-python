@@ -5,7 +5,7 @@ Three events over two days and three over eight days imply different rates. Here
 ## Install
 
 ```sh
-python -m pip install "protectbayes==0.1.0.dev2"
+python -m pip install "protectbayes==0.2.0"
 ```
 
 ## Fit and check

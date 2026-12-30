@@ -25,9 +25,9 @@ These historical R/Python distribution checks apply only to the Gaussian
 implementation. They should not be read as numerical validation of a
 different likelihood, or as evidence of better prediction on arbitrary data.
 
-## Weighted and discrete development checks
+## Weighted and discrete model checks
 
-The development version checks complete-case alignment, Gaussian whitening,
+The test suite checks complete-case alignment, Gaussian whitening,
 offsets and observation weights, discrete scoring and old NPZ reads. Three
 independent numerical integrals check protected Bernoulli Lasso, Poisson
 elastic net and the learned Poisson Lasso rate.

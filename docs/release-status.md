@@ -1,6 +1,15 @@
 # Release status
 
-The current PyPI development release is [0.1.0.dev2](https://pypi.org/project/protectbayes/0.1.0.dev2/). It includes the revised package description and links to the worked examples. The [publication run](https://github.com/selimyaman/protectbayes-python/actions/runs/46424768995) built the wheel and source archive after the test suite passed. The two task guides and the ANES comparison were also run against the wheel downloaded from PyPI.
+## 0.2.0
+
+This version brings Gaussian, Bernoulli-logistic and Poisson-log regression
+into one stable Python release. It includes offsets, observation weights,
+opt-in complete-case fitting and the optional Matplotlib plots.
+The sampling algorithms and the saved-fit format are unchanged from `0.1.0.dev2`.
+
+## Earlier versions
+
+The previous development release was [0.1.0.dev2](https://pypi.org/project/protectbayes/0.1.0.dev2/). It includes the revised package description and links to the worked examples. The [publication run](https://github.com/selimyaman/protectbayes-python/actions/runs/46424768995) built the wheel and source archive after the test suite passed. The two task guides and the ANES comparison were also run against the wheel downloaded from PyPI.
 
 Python distributions are available from [PyPI](https://pypi.org/project/protectbayes/#history). The first public PyPI version was `0.1.0.dev1`, released on 30 November 2026 as a wheel and a source archive. The [publication record](https://github.com/selimyaman/protectbayes-python/actions/runs/46409131378) includes the test, build and metadata checks.
 

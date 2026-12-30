@@ -5,7 +5,7 @@ Suppose baseline response and age are specified in your analysis plan, and two a
 ## Install
 
 ```sh
-python -m pip install "protectbayes==0.1.0.dev2"
+python -m pip install "protectbayes==0.2.0"
 ```
 
 ## Fit and check
